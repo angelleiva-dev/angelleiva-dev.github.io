@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Avance Municipios Conectados 2026 · Región de Coquimbo</title>
+<meta name="robots" content="noindex">
+<style>
+:root {
+  --bg: #f6f5f1; --panel: #ffffff; --fg: #1f1e1c; --muted: #6b6862; --line: #e3e0d8;
+  --accent: #2f6fdb; --accent-soft: #dbe6fa; --ok: #1f8a4c; --warn: #b7791f; --bad: #c0392b;
+  --grid: #ecebe6; --radius: 12px;
+  --c1: #2f6fdb; --c2: #1f8a4c; --c3: #b7791f; --c4: #8e44ad; --c5: #c0392b; --c6: #16a0a8; --c7: #7f8c8d;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --panel: #201f1d; --fg: #eeece6; --muted: #a39f97; --line: #34322e;
+    --accent: #6f9cf0; --accent-soft: #263652; --grid: #2b2a27; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1180px; margin: 0 auto; padding: 28px 18px 60px; display: flex; flex-direction: column; gap: 22px; }
+h1 { font: 400 30px/1.2 Georgia, "Times New Roman", serif; margin: 0 0 6px; }
+h2 { font-size: 17px; font-weight: 600; margin: 0 0 4px; }
+h3 { font-size: 14px; font-weight: 600; margin: 0 0 8px; }
+.sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; }
+.lead { margin: 0; max-width: 70ch; }
+.meta { color: var(--muted); font-size: 12px; margin-top: 6px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; min-width: 0; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; }
+.kpi-l { color: var(--muted); font-size: 12px; }
+.kpi-v { font: 400 30px/1.2 Georgia, serif; font-variant-numeric: tabular-nums; margin: 4px 0; }
+.kpi-n { color: var(--muted); font-size: 12px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; }
+.bars { display: flex; flex-direction: column; gap: 5px; }
+.brow { display: grid; grid-template-columns: 104px 1fr 50px; gap: 8px; align-items: center; cursor: pointer; border-radius: 6px; padding: 2px 4px; }
+.brow:hover, .brow.on { background: color-mix(in srgb, var(--fg) 7%, transparent); }
+.bname { font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.btrack { height: 14px; background: var(--grid); border-radius: 4px; overflow: hidden; }
+.bfill { height: 100%; background: var(--accent); border-radius: 4px; }
+.bval { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; }
+.mwrap { overflow-x: auto; position: relative; }
+.matrix { display: grid; grid-template-columns: minmax(96px, 1.2fr) repeat(5, minmax(64px, 1fr)); gap: 3px; min-width: 440px; }
+.mh { font-size: 12px; color: var(--muted); text-align: center; padding: 4px 0; }
+.mn { font-size: 13px; display: flex; align-items: center; padding: 0 4px; cursor: pointer; border-radius: 6px; }
+.mn.on { background: color-mix(in srgb, var(--fg) 9%, transparent); font-weight: 600; }
+.cell { border-radius: 6px; text-align: center; padding: 5px 2px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.cell b { display: block; font-size: 14px; }
+.cell span { display: block; font-size: 11px; opacity: .85; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; color: var(--muted); margin-top: 10px; align-items: center; }
+.sw { display: inline-block; width: 14px; height: 14px; border-radius: 3px; vertical-align: middle; margin-right: 4px; }
+.tip { position: absolute; z-index: 5; max-width: 260px; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 6px 20px rgba(0,0,0,.15); border-radius: 8px; padding: 8px 10px; font-size: 12px; pointer-events: none; }
+.tip strong { display: block; }
+.headrow { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+select { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px 16px; margin-bottom: 16px; }
+.fl { color: var(--muted); font-size: 12px; }
+.fv { font-size: 14px; }
+.plat { display: flex; flex-direction: column; gap: 10px; }
+.prow { display: grid; grid-template-columns: 96px auto 1fr; gap: 10px; align-items: center; }
+.segs { display: flex; gap: 3px; }
+.seg { width: 22px; height: 12px; border-radius: 3px; background: var(--grid); }
+.seg.f { background: var(--accent); }
+.seg.i { background: repeating-linear-gradient(45deg, var(--accent) 0 3px, var(--accent-soft) 3px 6px); }
+.pi { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 2px solid var(--line); display: flex; flex-direction: column; gap: 10px; max-height: 420px; overflow-y: auto; }
+.tl li { position: relative; font-size: 14px; }
+.tl li::before { content: ""; position: absolute; left: -23px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--panel); border: 2px solid var(--muted); }
+.tld { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.chip { display: inline-block; font-size: 11px; padding: 1px 8px; border-radius: 999px; margin-left: 6px; }
+.months { display: flex; align-items: flex-end; gap: 10px; height: 170px; padding-top: 20px; }
+.mcol { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; gap: 4px; min-width: 0; }
+.mstack { width: 100%; max-width: 60px; display: flex; flex-direction: column-reverse; border-radius: 4px 4px 0 0; overflow: hidden; }
+.mval, .mlab { font-size: 12px; font-variant-numeric: tabular-nums; }
+.mlab { color: var(--muted); }
+.twrap { overflow: auto; max-height: 480px; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { text-align: left; color: var(--muted); font-weight: 600; padding: 7px 8px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--panel); }
+td { padding: 7px 8px; border-bottom: 1px solid var(--line); }
+td:first-child { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.empty { color: var(--muted); font-size: 13px; }
+.filter { display: flex; gap: 8px; align-items: center; font-size: 13px; }
+.chart { width: 100%; position: relative; }
+.chart svg { width: 100%; height: 220px; display: block; overflow: visible; }
+.notice { border-left: 4px solid var(--warn); }
+.err { border-left: 4px solid var(--bad); }
+.skel { color: transparent; background: var(--grid); border-radius: 6px; }
+footer { color: var(--muted); font-size: 12px; text-align: center; }
+@media print { .tl, .twrap { max-height: none; overflow: visible; } select, .filter { display: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Avance Municipios Conectados 2026</h1>
+    <p class="lead" id="lead">Cargando datos de la planilla…</p>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div id="status" hidden></div>
+
+  <section class="kpis" id="kpis">
+    <div class="card"><div class="kpi-l">Avance HAB promedio</div><div class="kpi-v" id="k-prom"><span class="skel">00 %</span></div><div class="kpi-n" id="k-prom-n">promedio de los municipios</div></div>
+    <div class="card"><div class="kpi-l">FirmaGob en etapa 4</div><div class="kpi-v" id="k-fg"><span class="skel">00</span></div><div class="kpi-n">municipios (iniciada o finalizada)</div></div>
+    <div class="card"><div class="kpi-l">PISEE iniciado</div><div class="kpi-v" id="k-ps"><span class="skel">00</span></div><div class="kpi-n">municipios con etapa 1 o más</div></div>
+    <div class="card"><div class="kpi-l">Atenciones realizadas</div><div class="kpi-v" id="k-at"><span class="skel">00</span></div><div class="kpi-n" id="k-at-n">registradas en la hoja Atenciones</div></div>
+  </section>
+
+  <section class="two">
+    <div class="card">
+      <h2>Avance HAB por municipio</h2>
+      <p class="sub">Toca un municipio para ver su ficha.</p>
+      <div class="bars" id="bars"></div>
+    </div>
+    <div class="card">
+      <h2>Etapa por plataforma</h2>
+      <p class="sub">Etapa de 4 (✓ finalizada, … iniciada) y, debajo, el % de avance.</p>
+      <div class="mwrap" id="matrix"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Evolución del avance</h2>
+    <p class="sub" id="evo-sub">Avance HAB promedio y del municipio seleccionado, según las fotos diarias que guarda la API.</p>
+    <div class="chart" id="evo"></div>
+  </section>
+
+  <section class="card" id="ficha">
+    <div class="headrow">
+      <h2 id="f-nombre">—</h2>
+      <select id="sel" aria-label="Municipio"></select>
+    </div>
+    <div class="facts" id="f-facts"></div>
+    <div class="two">
+      <div>
+        <h3>Plataformas</h3>
+        <div class="plat" id="f-plat"></div>
+      </div>
+      <div>
+        <h3>Historial de atenciones</h3>
+        <ul class="tl" id="f-tl"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Atenciones por mes</h2>
+    <p class="sub">Todas las atenciones de la región según su modalidad.</p>
+    <div class="months" id="months"></div>
+    <div class="legend" id="months-legend"></div>
+  </section>
+
+  <section class="card">
+    <div class="headrow">
+      <h2>Historial completo de atenciones</h2>
+      <label class="filter"><input type="checkbox" id="solo"> Solo el municipio de la ficha</label>
+    </div>
+    <div class="twrap">
+      <table>
+        <thead><tr><th>Fecha</th><th>Hora</th><th>Municipio</th><th>Modalidad</th><th>Estado</th></tr></thead>
+        <tbody id="hist"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>Datos: planilla Base LTD HAB 2026 (hojas Base y Atenciones), vía API propia. Se muestran solo datos de avance, sin datos personales.</footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+  const MODS = ['Remota', 'Presencial', 'Mensajería', 'Correo', 'Telefónica'];
+  const MODCOL = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c6)', 'var(--c7)'];
+  const EST = { 'Realizada': 'var(--ok)', 'Agendada': 'var(--accent)', 'Cancelada': 'var(--bad)' };
+  let D = null, SEL = null;
+
+  const fmtFecha = (s) => { const p = String(s).split('-'); return p.length === 3 ? p[2] + '-' + p[1] + '-' + p[0] : String(s); };
+  const pct = (n) => n == null ? '—' : (Math.round(n * 10) / 10).toString().replace('.', ',') + ' %';
+  function etapa(txt) {
+    const t = String(txt || '');
+    const m = t.match(/Etapa\s*(\d)/i);
+    if (!m) return { n: 0, fin: false, label: t || 'Sin dato' };
+    return { n: +m[1], fin: /finaliz/i.test(t), label: t };
+  }
+  const cellColor = (p) => 'color-mix(in srgb, var(--accent) ' + Math.round(8 + (p || 0) * 0.92) + '%, var(--panel))';
+  const modColor = (m) => MODCOL[Math.max(0, MODS.indexOf(m) === -1 ? 5 : MODS.indexOf(m))];
+
+  function setStatus(kind, title, msg) {
+    const s = $('status');
+    s.hidden = false; s.className = 'card ' + kind;
+    s.replaceChildren(el('h3', null, title), el('p', 'sub', msg));
+  }
+
+  function load() {
+    const params = new URLSearchParams(location.search);
+    const url = params.get('api') || window.MC_API_URL;
+    if (!url) {
+      $('lead').textContent = 'Falta conectar la planilla.';
+      setStatus('notice', 'Falta la dirección de la API', 'Publica el Apps Script (ver README) y pega su URL en config.js.');
+      return;
+    }
+    fetch(url, { cache: 'no-store' })
+      .then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .then((data) => { if (data && data.error) throw new Error(data.error); D = data; render(); })
+      .catch((e) => {
+        $('lead').textContent = 'No se pudieron cargar los datos.';
+        setStatus('err', 'No se pudo leer la planilla', 'Revisa que el Apps Script esté publicado con acceso "Cualquier persona". Detalle: ' + e.message);
+      });
+  }
+
+  function sorted() { return D.municipios.slice().sort((a, b) => (b.avance ?? -1) - (a.avance ?? -1) || a.municipio.localeCompare(b.municipio, 'es')); }
+
+  function render() {
+    const ms = D.municipios;
+    if (!ms.length) { setStatus('notice', 'Sin municipios', 'La planilla no tiene municipios para la región configurada.'); return; }
+    const vals = ms.map((m) => m.avance).filter((v) => v != null);
+    const prom = vals.reduce((a, b) => a + b, 0) / (vals.length || 1);
+    const top = sorted()[0];
+    const fg4 = ms.filter((m) => etapa(m.plataformas.FG.etapa).n >= 4).length;
+    const ps = ms.filter((m) => etapa(m.plataformas.PS.etapa).n >= 1).length;
+    const realizadas = D.atenciones.filter((a) => a.estado === 'Realizada').length;
+    const bajo = ms.filter((m) => (m.avance ?? 0) < 25).map((m) => m.municipio);
+
+    $('lead').textContent = 'Los ' + ms.length + ' municipios promedian ' + pct(prom) + ' de avance en la HAB. Lidera ' + top.municipio + ' (' + pct(top.avance) + ')' +
+      (bajo.length ? ', y ' + bajo.length + (bajo.length === 1 ? ' está' : ' están') + ' bajo 25 %: ' + bajo.join(', ') + '.' : '.');
+    const dt = new Date(D.actualizado);
+    $('meta').textContent = 'Datos leídos de la planilla el ' + dt.toLocaleDateString('es-CL') + ' a las ' + dt.toLocaleTimeString('es-CL', { hour: '2-digit', minute: '2-digit' }) + ' · se actualiza sola cada 5 minutos como máximo.';
+    $('k-prom').textContent = pct(prom);
+    $('k-fg').textContent = fg4 + ' de ' + ms.length;
+    $('k-ps').textContent = ps + ' de ' + ms.length;
+    $('k-at').textContent = realizadas;
+    const ag = D.atenciones.filter((a) => a.estado === 'Agendada').length;
+    $('k-at-n').textContent = 'en la hoja Atenciones' + (ag ? ' · ' + ag + ' agendada' + (ag > 1 ? 's' : '') : '');
+
+    const names = ms.map((m) => m.municipio).sort((a, b) => a.localeCompare(b, 'es'));
+    const last = D.atenciones.slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))[0];
+    const fromHash = decodeURIComponent(location.hash.slice(1));
+    SEL = names.includes(fromHash) ? fromHash : (last && names.includes(last.municipio) ? last.municipio : names[0]);
+    const sel = $('sel');
+    sel.replaceChildren(...names.map((n) => new Option(n, n)));
+    sel.value = SEL;
+    sel.onchange = () => select(sel.value, false);
+
+    drawLegend(); drawMonths(); drawAll();
+    window.addEventListener('resize', () => drawEvo());
+  }
+
+  function select(m, scroll) {
+    SEL = m; $('sel').value = m;
+    history.replaceState(null, '', '#' + encodeURIComponent(m));
+    drawAll();
+    if (scroll) $('ficha').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function drawAll() { drawBars(); drawMatrix(); drawFicha(); drawEvo(); drawHist(); }
+
+  function drawBars() {
+    const box = $('bars'); box.replaceChildren();
+    sorted().forEach((m) => {
+      const r = el('div', 'brow' + (m.municipio === SEL ? ' on' : ''));
+      r.append(el('div', 'bname', m.municipio));
+      const t = el('div', 'btrack'); const f = el('div', 'bfill'); f.style.width = Math.max(0, Math.min(100, m.avance || 0)) + '%'; t.append(f);
+      r.append(t, el('div', 'bval', pct(m.avance)));
+      r.onclick = () => select(m.municipio, true);
+      box.append(r);
+    });
+  }
+
+  function drawMatrix() {
+    const box = $('matrix'); box.replaceChildren();
+    const g = el('div', 'matrix'); const tip = el('div', 'tip'); tip.hidden = true;
+    g.append(el('div', 'mh', ''));
+    D.plataformas.forEach((p) => g.append(el('div', 'mh', p.nombre)));
+    sorted().forEach((m) => {
+      const n = el('div', 'mn' + (m.municipio === SEL ? ' on' : ''), m.municipio);
+      n.onclick = () => select(m.municipio, true);
+      g.append(n);
+      D.plataformas.forEach((p) => {
+        const d = m.plataformas[p.id]; const e = etapa(d.etapa);
+        const c = el('div', 'cell'); c.style.background = cellColor(d.avance);
+        if ((d.avance || 0) >= 55) c.style.color = '#fff';
+        c.append(el('b', null, e.n ? 'E' + e.n + (e.fin ? ' ✓' : ' …') : '—'), el('span', null, pct(d.avance)));
+        const show = () => {
+          tip.replaceChildren(el('strong', null, m.municipio + ' · ' + p.nombre), el('div', null, e.label + ' · ' + pct(d.avance)),
+            el('div', null, 'Habilitado SGD: ' + (d.sgd || '—') + (d.tx != null ? ' · TX: ' + d.tx.toLocaleString('es-CL') : '')));
+          tip.hidden = false;
+          const wb = box.getBoundingClientRect(), cb = c.getBoundingClientRect();
+          tip.style.left = Math.max(0, Math.min(cb.left - wb.left + box.scrollLeft, box.scrollWidth - 270)) + 'px';
+          tip.style.top = (cb.bottom - wb.top + 4) + 'px';
+        };
+        c.onmouseenter = show; c.onmouseleave = () => { tip.hidden = true; };
+        c.onclick = () => { show(); select(m.municipio, false); };
+        g.append(c);
+      });
+    });
+    box.append(g, tip);
+  }
+
+  function drawLegend() {
+    const l = $('legend'); l.replaceChildren();
+    [0, 25, 50, 75, 100].forEach((v) => { const s = el('span'); const sw = el('i', 'sw'); sw.style.background = cellColor(v); s.append(sw, document.createTextNode(v + ' %')); l.append(s); });
+    l.append(el('span', null, 'E = etapa · ✓ finalizada · … iniciada'));
+  }
+
+  function fact(label, value) { const b = el('div'); b.append(el('div', 'fl', label), el('div', 'fv', value || '—')); return b; }
+  function evento(o) { return o && o.estado ? o.estado + (o.fecha ? ' · ' + o.fecha : '') : '—'; }
+
+  function drawFicha() {
+    const m = D.municipios.find((x) => x.municipio === SEL); if (!m) return;
+    $('f-nombre').textContent = m.municipio + (m.provincia ? ' · ' + m.provincia : '');
+    const f = $('f-facts'); f.replaceChildren(
+      fact('Avance HAB', pct(m.avance)), fact('Categoría', m.categoria),
+      fact('Atenciones', (m.atenciones_realizadas ?? '—') + ' realizadas · ' + (m.atenciones_agendadas ?? '—') + ' agendadas'),
+      fact('Actividades mensuales', m.actividades_mes != null ? String(m.actividades_mes) : '—'),
+      fact('Diagnóstico', m.diagnostico), fact('Oficio de participación', m.oficio ? 'Recibido' : 'Pendiente'),
+      fact('CTD titular', m.ctd_titular), fact('CTD subrogante', m.ctd_subrogante),
+      fact('Gestor documental', m.gestor), fact('Reunión de inicio', evento(m.reunion_inicio)),
+      fact('Jornada 1', evento(m.jornada1)), fact('Jornada 2', evento(m.jornada2)));
+
+    const pl = $('f-plat'); pl.replaceChildren();
+    D.plataformas.forEach((p) => {
+      const d = m.plataformas[p.id]; const e = etapa(d.etapa);
+      const r = el('div', 'prow'); r.append(el('div', 'fv', p.nombre));
+      const s = el('div', 'segs');
+      for (let i = 1; i <= 4; i++) s.append(el('i', 'seg' + (i < e.n || (i === e.n && e.fin) ? ' f' : i === e.n ? ' i' : '')));
+      r.append(s, el('div', 'pi', e.label + ' · ' + pct(d.avance) + (d.tx ? ' · TX ' + d.tx.toLocaleString('es-CL') : '')));
+      pl.append(r);
+    });
+
+    const tl = $('f-tl'); tl.replaceChildren();
+    const rows = D.atenciones.filter((a) => a.municipio === SEL).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+    if (!rows.length) tl.append(el('li', 'empty', 'Sin atenciones registradas.'));
+    rows.forEach((a) => {
+      const li = el('li'); const top = el('div', 'tld', fmtFecha(a.fecha) + (a.hora ? ' · ' + a.hora : ''));
+      const ch = el('span', 'chip', a.modalidad || '—'); ch.style.background = 'color-mix(in srgb, ' + modColor(a.modalidad) + ' 22%, transparent)'; top.append(ch);
+      const st = el('span', null, a.estado || ''); st.style.color = EST[a.estado] || 'var(--muted)'; st.style.fontWeight = '600';
+      li.append(top, st); tl.append(li);
+    });
+  }
+
+  function drawMonths() {
+    const box = $('months'); box.replaceChildren();
+    const by = {};
+    D.atenciones.forEach((a) => { const k = String(a.fecha).slice(0, 7); if (!/^\d{4}-\d{2}$/.test(k)) return; by[k] = by[k] || {}; const md = a.modalidad || 'Sin dato'; by[k][md] = (by[k][md] || 0) + 1; });
+    const keys = Object.keys(by).sort();
+    if (!keys.length) { box.append(el('div', 'empty', 'Sin atenciones con fecha.')); return; }
+    const tot = (k) => Object.values(by[k]).reduce((a, b) => a + b, 0);
+    const max = Math.max(...keys.map(tot));
+    keys.forEach((k) => {
+      const col = el('div', 'mcol'); col.append(el('div', 'mval', String(tot(k))));
+      const st = el('div', 'mstack'); st.style.height = Math.max(4, tot(k) / max * 120) + 'px';
+      Object.entries(by[k]).forEach(([mod, n]) => { const seg = el('div'); seg.style.flex = n; seg.style.background = modColor(mod); seg.title = mod + ': ' + n; st.append(seg); });
+      const [y, mm] = k.split('-'); col.append(st, el('div', 'mlab', MESES[+mm - 1] + ' ' + y.slice(2)));
+      box.append(col);
+    });
+    const lg = $('months-legend'); lg.replaceChildren();
+    const usados = [...new Set(D.atenciones.map((a) => a.modalidad).filter(Boolean))];
+    usados.forEach((m) => { const s = el('span'); const sw = el('i', 'sw'); sw.style.background = modColor(m); s.append(sw, document.createTextNode(m)); lg.append(s); });
+  }
+
+  function drawEvo() {
+    const box = $('evo'); box.replaceChildren();
+    const H = (D.historial || []).filter((h) => h.valores);
+    if (H.length < 2) {
+        box.append(el('p', 'empty', 'El historial empezó a guardarse el ' + (H[0] ? fmtFecha(H[0].fecha) : 'día de hoy') + '. La curva aparece cuando haya al menos dos días con datos.'));
+      return;
+    }
+    const W = box.clientWidth || 600, Ht = 220, m = { l: 40, r: 16, t: 12, b: 26 };
+    const xs = (i) => m.l + (W - m.l - m.r) * (H.length === 1 ? 0.5 : i / (H.length - 1));
+    const ys = (v) => m.t + (Ht - m.t - m.b) * (1 - v / 100);
+    const NS = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(NS, 'svg'); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Ht); svg.setAttribute('role', 'img');
+    svg.setAttribute('aria-label', 'Evolución del avance HAB promedio y de ' + SEL);
+    const mk = (tag, attrs, txt) => { const e = document.createElementNS(NS, tag); Object.entries(attrs).forEach(([k, v]) => e.setAttribute(k, v)); if (txt != null) e.textContent = txt; svg.append(e); return e; };
+    [0, 25, 50, 75, 100].forEach((v) => { mk('line', { x1: m.l, x2: W - m.r, y1: ys(v), y2: ys(v), stroke: 'var(--grid)' }); mk('text', { x: m.l - 6, y: ys(v) + 4, 'text-anchor': 'end', 'font-size': 11, fill: 'var(--muted)' }, v + '%'); });
+    const step = Math.max(1, Math.ceil(H.length / Math.max(2, Math.floor((W - 60) / 70))));
+    H.forEach((h, i) => { if (i % step === 0 || i === H.length - 1) mk('text', { x: xs(i), y: Ht - 6, 'text-anchor': 'middle', 'font-size': 11, fill: 'var(--muted)' }, fmtFecha(h.fecha).slice(0, 5)); });
+    const promSerie = H.map((h) => { const v = Object.values(h.valores).map((a) => a[0]).filter((x) => x != null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; });
+    const selSerie = H.map((h) => h.valores[SEL] ? h.valores[SEL][0] : null);
+    const line = (serie, color, w) => {
+      let d = ''; serie.forEach((v, i) => { if (v == null) return; d += (d ? 'L' : 'M') + xs(i).toFixed(1) + ',' + ys(v).toFixed(1); });
+      if (d) mk('path', { d, fill: 'none', stroke: color, 'stroke-width': w, 'stroke-linejoin': 'round' });
+      serie.forEach((v, i) => { if (v != null) { const c = mk('circle', { cx: xs(i), cy: ys(v), r: 3, fill: color }); const t = document.createElementNS(NS, 'title'); t.textContent = fmtFecha(H[i].fecha) + ': ' + pct(v); c.append(t); } });
+    };
+    line(promSerie, 'var(--muted)', 2); line(selSerie, 'var(--accent)', 2.5);
+    box.append(svg);
+    const lg = el('div', 'legend');
+    [['Promedio región', 'var(--muted)'], [SEL, 'var(--accent)']].forEach(([n, c]) => { const s = el('span'); const sw = el('i', 'sw'); sw.style.background = c; s.append(sw, document.createTextNode(n)); lg.append(s); });
+    box.append(lg);
+  }
+
+  function drawHist() {
+    const tb = $('hist'); tb.replaceChildren();
+    const solo = $('solo').checked;
+    const rows = D.atenciones.filter((a) => !solo || a.municipio === SEL).sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)) || a.municipio.localeCompare(b.municipio, 'es'));
+    rows.forEach((a) => {
+      const tr = el('tr');
+      const ch = el('span', 'chip', a.modalidad || '—'); ch.style.marginLeft = '0'; ch.style.background = 'color-mix(in srgb, ' + modColor(a.modalidad) + ' 22%, transparent)';
+      const tdm = el('td'); tdm.append(ch);
+      const st = el('td', null, a.estado || ''); st.style.color = EST[a.estado] || '';
+      tr.append(el('td', null, fmtFecha(a.fecha)), el('td', null, a.hora || ''), el('td', null, a.municipio), tdm, st);
+      tb.append(tr);
+    });
+  }
+  $('solo').onchange = () => D && drawHist();
+
+  load();
+})();
+</script>
+</body>
+</html>
